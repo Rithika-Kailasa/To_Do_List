@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>To-Do List App</title>
+  <link rel="stylesheet" href="tostyle.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="card" style="padding:10px;display:flex;align-items:center;gap:12px">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+          <path d="M9 11l2 2 4-4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h1>To-Do List</h1>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>Manage tasks — quick and saved locally</h2>
+
+      <form id="addForm">
+        <input id="newTodo" type="text" placeholder="Add a new task..." autocomplete="off" required />
+        <button id="addBtn" type="submit">Add</button>
+      </form>
+
+      <div class="controls">
+        <div class="filters">
+          <button data-filter="all" class="active">All</button>
+          <button data-filter="active">Active</button>
+          <button data-filter="completed">Completed</button>
+        </div>
+        <div style="margin-left:auto;display:flex;gap:8px">
+          <button id="clearCompleted" class="secondary">Clear completed</button>
+          <button id="exportBtn" class="secondary">Export JSON</button>
+          <button id="importBtn" class="secondary">Import JSON</button>
+        </div>
+      </div>
+
+      <ul id="todoList" class="todo-list"></ul>
+
+      <footer>
+        <div class="meta"><span id="count">0</span> items</div>
+        <button id="sortBtn" class="secondary">Sort A→Z</button>
+      </footer>
+    </section>
+
+    <p class="tip">
+      Tip: tasks are saved in your browser (localStorage). You can export & import JSON to move them between devices.
+    </p>
+
+    <input id="fileInput" type="file" accept="application/json" style="display:none" />
+  </div>
+
+  <script src="toscript.js"></script>
+</body>
+</html>
